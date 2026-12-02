@@ -25,8 +25,10 @@ src/
 artifacts/
   models/A_baseline_1dcnn.keras, B_ga_1dcnn.keras, C_pso_1dcnn.keras, D_ga_pso_1dcnn.keras
   scaler_17ch.pkl, inference_pipeline.json, demo_test_samples.npz
+  baseline_1dcnn.keras, scaler_w12.pkl, w12_baseline_results.json   (hasil asli Minggu 12)
+  ga_1dcnn_w13.keras                                              (model GA+1D-CNN asli Minggu 13, 8 sensor)
   w13_ga_results.json, w14_pso_results.json, w14_comparison_results.json, w12_eda_summary.json
-reports/  figures/, w14_tabel_4_model.csv (PDF laporan ada di Google Drive)
+reports/  figures/ (termasuk w12_report_figures.png, w13_report_figures.png), w14_tabel_4_model.csv (PDF laporan ada di Google Drive)
 logs/     Log lengkap GA, PSO, eksperimen
 ```
 
