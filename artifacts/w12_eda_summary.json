@@ -1,0 +1,149 @@
+{
+  "n_samples": 2205,
+  "time_steps": 60,
+  "n_channels": 17,
+  "class_distribution": {
+    "Healthy": 21,
+    "Minor Degradation": 187,
+    "Maintenance Required": 224,
+    "Critical": 1773
+  },
+  "sensor_stats": [
+    {
+      "sensor": "PS1",
+      "mean": 160.4853,
+      "std": 15.8799,
+      "min": 134.8478,
+      "max": 191.6153,
+      "missing": 0
+    },
+    {
+      "sensor": "PS2",
+      "mean": 109.3799,
+      "std": 47.1878,
+      "min": 0.0,
+      "max": 165.5999,
+      "missing": 0
+    },
+    {
+      "sensor": "PS3",
+      "mean": 1.7532,
+      "std": 0.8194,
+      "min": 0.0,
+      "max": 4.0186,
+      "missing": 0
+    },
+    {
+      "sensor": "PS4",
+      "mean": 2.6003,
+      "std": 4.296,
+      "min": 0.0,
+      "max": 10.2245,
+      "missing": 0
+    },
+    {
+      "sensor": "PS5",
+      "mean": 9.1633,
+      "std": 0.5762,
+      "min": 8.355,
+      "max": 9.9937,
+      "missing": 0
+    },
+    {
+      "sensor": "PS6",
+      "mean": 9.0794,
+      "std": 0.5496,
+      "min": 8.3094,
+      "max": 9.8729,
+      "missing": 0
+    },
+    {
+      "sensor": "EPS1",
+      "mean": 2495.5093,
+      "std": 215.7215,
+      "min": 2102.9319,
+      "max": 2989.6421,
+      "missing": 0
+    },
+    {
+      "sensor": "FS1",
+      "mean": 6.1985,
+      "std": 2.9937,
+      "min": 0.0,
+      "max": 12.0925,
+      "missing": 0
+    },
+    {
+      "sensor": "FS2",
+      "mean": 9.6495,
+      "std": 0.4493,
+      "min": 8.8296,
+      "max": 10.4224,
+      "missing": 0
+    },
+    {
+      "sensor": "TS1",
+      "mean": 45.4246,
+      "std": 7.9925,
+      "min": 34.984,
+      "max": 58.207,
+      "missing": 0
+    },
+    {
+      "sensor": "TS2",
+      "mean": 50.366,
+      "std": 7.3956,
+      "min": 40.707,
+      "max": 62.176,
+      "missing": 0
+    },
+    {
+      "sensor": "TS3",
+      "mean": 47.6621,
+      "std": 7.4506,
+      "min": 38.145,
+      "max": 59.539,
+      "missing": 0
+    },
+    {
+      "sensor": "TS4",
+      "mean": 40.7357,
+      "std": 8.1063,
+      "min": 30.355,
+      "max": 53.145,
+      "missing": 0
+    },
+    {
+      "sensor": "VS1",
+      "mean": 0.6133,
+      "std": 0.0805,
+      "min": 0.483,
+      "max": 2.546,
+      "missing": 0
+    },
+    {
+      "sensor": "CE",
+      "mean": 31.2991,
+      "std": 11.5779,
+      "min": 17.042,
+      "max": 48.777,
+      "missing": 0
+    },
+    {
+      "sensor": "CP",
+      "mean": 1.8084,
+      "std": 0.2793,
+      "min": 1.016,
+      "max": 2.909,
+      "missing": 0
+    },
+    {
+      "sensor": "SE",
+      "mean": 55.2879,
+      "std": 25.6422,
+      "min": 0.0,
+      "max": 100.6,
+      "missing": 0
+    }
+  ]
+}

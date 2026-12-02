@@ -1,0 +1,24 @@
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1796125812.219651   16101 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+I0000 00:00:1796125812.271979   16101 cpu_feature_guard.cc:227] This TensorFlow binary is optimized to use available CPU instructions in performance-critical operations.
+To enable the following instructions: AVX2 AVX512F AVX512_VNNI AVX512_BF16 AVX512_FP16 AVX_VNNI AMX_TILE AMX_INT8 AMX_BF16 FMA, in other operations, rebuild TensorFlow with the appropriate compiler flags.
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1796125813.397336   16101 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+Baseline NN seed 42: val F1=0.8491 test F1=0.6439 test acc=0.9366 t=19.293s ep=43
+Baseline NN seed 77: val F1=0.9132 test F1=0.7794 test acc=0.9577 t=22.941s ep=60
+Baseline NN seed 123: val F1=0.5697 test F1=0.5520 test acc=0.8973 t=11.94s ep=31
+GA+NN seed 42: val F1=0.8186 test F1=0.8037 test acc=0.9698 t=23.114s ep=60
+GA+NN seed 77: val F1=0.6209 test F1=0.6112 test acc=0.9215 t=16.668s ep=42
+GA+NN seed 123: val F1=0.6477 test F1=0.6550 test acc=0.9396 t=17.015s ep=43
+PSO+NN seed 42: val F1=0.6712 test F1=0.6604 test acc=0.9486 t=18.892s ep=33
+PSO+NN seed 77: val F1=0.8737 test F1=0.8457 test acc=0.9668 t=19.381s ep=36
+PSO+NN seed 123: val F1=0.8656 test F1=0.8125 test acc=0.9577 t=24.443s ep=44
+GA+PSO+NN seed 42: val F1=0.9456 test F1=0.7990 test acc=0.9789 t=34.251s ep=60
+GA+PSO+NN seed 77: val F1=0.9178 test F1=0.8467 test acc=0.9728 t=24.331s ep=42
+GA+PSO+NN seed 123: val F1=0.9456 test F1=0.9510 test acc=0.9909 t=32.656s ep=58
+
+=== TABEL 4 MODEL (TEST, mean ± std 3 seed) ===
+A Baseline NN  sensors=17 acc=0.9305±0.0250 F1m=0.6584±0.0934 time=18.1s
+B GA+NN        sensors= 7 acc=0.9436±0.0199 F1m=0.6900±0.0824 time=18.9s
+C PSO+NN       sensors=17 acc=0.9577±0.0074 F1m=0.7729±0.0807 time=20.9s
+D GA+PSO+NN    sensors= 7 acc=0.9809±0.0075 F1m=0.8656±0.0635 time=30.4s

@@ -1,0 +1,51 @@
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1796119162.107151    1577 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+I0000 00:00:1796119162.146225    1577 cpu_feature_guard.cc:227] This TensorFlow binary is optimized to use available CPU instructions in performance-critical operations.
+To enable the following instructions: AVX2 AVX512F AVX512_VNNI AVX512_BF16 AVX512_FP16 AVX_VNNI AMX_TILE AMX_INT8 AMX_BF16 FMA, in other operations, rebuild TensorFlow with the appropriate compiler flags.
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1796119163.380980    1577 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+
+--- Menjalankan GA Seleksi Sensor (Seed = 42) ---
+ [Seed 42] Gen 01/15 | Best Fit: 0.5219 (Val F1: 0.5425, Sensor: 7/17) | Mean Fit: 0.2690
+ [Seed 42] Gen 02/15 | Best Fit: 0.5219 (Val F1: 0.5425, Sensor: 7/17) | Mean Fit: 0.3618
+ [Seed 42] Gen 03/15 | Best Fit: 0.5219 (Val F1: 0.5425, Sensor: 7/17) | Mean Fit: 0.3708
+ [Seed 42] Gen 04/15 | Best Fit: 0.5219 (Val F1: 0.5425, Sensor: 7/17) | Mean Fit: 0.3835
+ [Seed 42] Gen 05/15 | Best Fit: 0.5219 (Val F1: 0.5425, Sensor: 7/17) | Mean Fit: 0.4146
+ [Seed 42] Gen 06/15 | Best Fit: 0.5219 (Val F1: 0.5425, Sensor: 7/17) | Mean Fit: 0.4105
+ [Seed 42] Early stopping pada generasi ke-6 (5 generasi stagnan).
+Seed 42 selesai | Best Fitness: 0.5219 | Sensor: 7/17 | 296.63 s
+
+--- Menjalankan GA Seleksi Sensor (Seed = 77) ---
+ [Seed 77] Gen 01/15 | Best Fit: 0.4540 (Val F1: 0.4893, Sensor: 12/17) | Mean Fit: 0.3275
+ [Seed 77] Gen 02/15 | Best Fit: 0.4744 (Val F1: 0.5009, Sensor: 9/17) | Mean Fit: 0.3574
+ [Seed 77] Gen 03/15 | Best Fit: 0.4744 (Val F1: 0.5009, Sensor: 9/17) | Mean Fit: 0.4027
+ [Seed 77] Gen 04/15 | Best Fit: 0.4744 (Val F1: 0.5009, Sensor: 9/17) | Mean Fit: 0.4232
+ [Seed 77] Gen 05/15 | Best Fit: 0.4744 (Val F1: 0.5009, Sensor: 9/17) | Mean Fit: 0.3855
+ [Seed 77] Gen 06/15 | Best Fit: 0.4914 (Val F1: 0.5296, Sensor: 13/17) | Mean Fit: 0.4043
+ [Seed 77] Gen 07/15 | Best Fit: 0.4914 (Val F1: 0.5296, Sensor: 13/17) | Mean Fit: 0.4040
+ [Seed 77] Gen 08/15 | Best Fit: 0.4914 (Val F1: 0.5296, Sensor: 13/17) | Mean Fit: 0.4275
+ [Seed 77] Gen 09/15 | Best Fit: 0.4914 (Val F1: 0.5296, Sensor: 13/17) | Mean Fit: 0.3902
+ [Seed 77] Gen 10/15 | Best Fit: 0.4948 (Val F1: 0.5272, Sensor: 11/17) | Mean Fit: 0.3883
+ [Seed 77] Gen 11/15 | Best Fit: 0.4948 (Val F1: 0.5272, Sensor: 11/17) | Mean Fit: 0.3957
+ [Seed 77] Gen 12/15 | Best Fit: 0.4948 (Val F1: 0.5272, Sensor: 11/17) | Mean Fit: 0.4018
+ [Seed 77] Gen 13/15 | Best Fit: 0.4948 (Val F1: 0.5272, Sensor: 11/17) | Mean Fit: 0.3948
+ [Seed 77] Gen 14/15 | Best Fit: 0.4948 (Val F1: 0.5272, Sensor: 11/17) | Mean Fit: 0.4014
+ [Seed 77] Gen 15/15 | Best Fit: 0.4948 (Val F1: 0.5272, Sensor: 11/17) | Mean Fit: 0.4019
+ [Seed 77] Early stopping pada generasi ke-15 (5 generasi stagnan).
+Seed 77 selesai | Best Fitness: 0.4948 | Sensor: 11/17 | 723.6 s
+
+--- Menjalankan GA Seleksi Sensor (Seed = 123) ---
+ [Seed 123] Gen 01/15 | Best Fit: 0.4077 (Val F1: 0.4313, Sensor: 8/17) | Mean Fit: 0.2465
+ [Seed 123] Gen 02/15 | Best Fit: 0.4299 (Val F1: 0.4564, Sensor: 9/17) | Mean Fit: 0.2617
+ [Seed 123] Gen 03/15 | Best Fit: 0.4703 (Val F1: 0.4968, Sensor: 9/17) | Mean Fit: 0.2894
+ [Seed 123] Gen 04/15 | Best Fit: 0.4703 (Val F1: 0.4968, Sensor: 9/17) | Mean Fit: 0.3017
+ [Seed 123] Gen 05/15 | Best Fit: 0.4703 (Val F1: 0.4968, Sensor: 9/17) | Mean Fit: 0.3222
+ [Seed 123] Gen 06/15 | Best Fit: 0.4703 (Val F1: 0.4968, Sensor: 9/17) | Mean Fit: 0.3494
+ [Seed 123] Gen 07/15 | Best Fit: 0.4703 (Val F1: 0.4968, Sensor: 9/17) | Mean Fit: 0.3090
+ [Seed 123] Gen 08/15 | Best Fit: 0.4703 (Val F1: 0.4968, Sensor: 9/17) | Mean Fit: 0.3393
+ [Seed 123] Early stopping pada generasi ke-8 (5 generasi stagnan).
+Seed 123 selesai | Best Fitness: 0.4703 | Sensor: 9/17 | 381.63 s
+
+=== RINGKASAN GA ===
+Sensor Terpilih (7/17): ['PS1', 'PS5', 'FS2', 'TS1', 'TS4', 'CE', 'SE']
+GA+1D-CNN Val: {'accuracy': 0.9426, 'precision_macro': 0.9025, 'recall_macro': 0.7261, 'f1_macro': 0.7725, 'f1_weighted': 0.9406}

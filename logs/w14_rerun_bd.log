@@ -1,0 +1,58 @@
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1796200032.800112     398 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+I0000 00:00:1796200032.835953     398 cpu_feature_guard.cc:227] This TensorFlow binary is optimized to use available CPU instructions in performance-critical operations.
+To enable the following instructions: AVX2 AVX512F AVX512_VNNI AVX512_BF16 AVX512_FP16 AVX_VNNI AMX_TILE AMX_INT8 AMX_BF16 FMA, in other operations, rebuild TensorFlow with the appropriate compiler flags.
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1796200033.955472     398 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+Subset GA: ['PS1', 'PS3', 'PS5', 'FS1', 'FS2', 'VS1', 'CE', 'SE']
+
+=== GA+PSO+NN | seed 42 | 8 sensor ===
+ [PSO GA+PSO+NN seed 42] Iter 01/10 | gbest F1=0.8471 | iter best=0.8471 mean=0.5611 | w=0.900 | {'filters_1': 56, 'filters_2': 125, 'kernel_size': 6, 'dense_units': 203, 'dropout_rate': 0.097, 'learning_rate': 0.0008570378452303693, 'batch_size': 16}
+ [PSO GA+PSO+NN seed 42] Iter 02/10 | gbest F1=0.8933 | iter best=0.8933 mean=0.6521 | w=0.844 | {'filters_1': 62, 'filters_2': 127, 'kernel_size': 7, 'dense_units': 217, 'dropout_rate': 0.08, 'learning_rate': 0.001445439770745928, 'batch_size': 16}
+ [PSO GA+PSO+NN seed 42] Iter 03/10 | gbest F1=0.9198 | iter best=0.9198 mean=0.7798 | w=0.789 | {'filters_1': 60, 'filters_2': 110, 'kernel_size': 6, 'dense_units': 169, 'dropout_rate': 0.125, 'learning_rate': 0.001415793779957081, 'batch_size': 32}
+ [PSO GA+PSO+NN seed 42] Iter 04/10 | gbest F1=0.9198 | iter best=0.9196 mean=0.8029 | w=0.733 | {'filters_1': 60, 'filters_2': 110, 'kernel_size': 6, 'dense_units': 169, 'dropout_rate': 0.125, 'learning_rate': 0.001415793779957081, 'batch_size': 32}
+ [PSO GA+PSO+NN seed 42] Iter 05/10 | gbest F1=0.9203 | iter best=0.9203 mean=0.7781 | w=0.678 | {'filters_1': 53, 'filters_2': 117, 'kernel_size': 6, 'dense_units': 157, 'dropout_rate': 0.14, 'learning_rate': 0.0012823305826560219, 'batch_size': 32}
+ [PSO GA+PSO+NN seed 42] Iter 06/10 | gbest F1=0.9203 | iter best=0.8542 mean=0.7819 | w=0.622 | {'filters_1': 53, 'filters_2': 117, 'kernel_size': 6, 'dense_units': 157, 'dropout_rate': 0.14, 'learning_rate': 0.0012823305826560219, 'batch_size': 32}
+ [PSO GA+PSO+NN seed 42] Iter 07/10 | gbest F1=0.9203 | iter best=0.9186 mean=0.8489 | w=0.567 | {'filters_1': 53, 'filters_2': 117, 'kernel_size': 6, 'dense_units': 157, 'dropout_rate': 0.14, 'learning_rate': 0.0012823305826560219, 'batch_size': 32}
+ [PSO GA+PSO+NN seed 42] Iter 08/10 | gbest F1=0.9321 | iter best=0.9321 mean=0.8213 | w=0.511 | {'filters_1': 66, 'filters_2': 118, 'kernel_size': 6, 'dense_units': 129, 'dropout_rate': 0.193, 'learning_rate': 0.0012941958414499862, 'batch_size': 32}
+ [PSO GA+PSO+NN seed 42] Iter 09/10 | gbest F1=0.9321 | iter best=0.8964 mean=0.8092 | w=0.456 | {'filters_1': 66, 'filters_2': 118, 'kernel_size': 6, 'dense_units': 129, 'dropout_rate': 0.193, 'learning_rate': 0.0012941958414499862, 'batch_size': 32}
+ [PSO GA+PSO+NN seed 42] Iter 10/10 | gbest F1=0.9321 | iter best=0.8978 mean=0.7748 | w=0.400 | {'filters_1': 66, 'filters_2': 118, 'kernel_size': 6, 'dense_units': 129, 'dropout_rate': 0.193, 'learning_rate': 0.0012941958414499862, 'batch_size': 32}
+GA+PSO+NN seed 42: best F1=0.9321 | {'filters_1': 66, 'filters_2': 118, 'kernel_size': 6, 'dense_units': 129, 'dropout_rate': 0.193, 'learning_rate': 0.0012941958414499862, 'batch_size': 32} | 927.87 s
+
+=== GA+PSO+NN | seed 77 | 8 sensor ===
+ [PSO GA+PSO+NN seed 77] Iter 01/10 | gbest F1=0.8174 | iter best=0.8174 mean=0.5579 | w=0.900 | {'filters_1': 25, 'filters_2': 68, 'kernel_size': 3, 'dense_units': 200, 'dropout_rate': 0.054, 'learning_rate': 0.0007744617978025183, 'batch_size': 16}
+ [PSO GA+PSO+NN seed 77] Iter 02/10 | gbest F1=0.8742 | iter best=0.8742 mean=0.6611 | w=0.844 | {'filters_1': 16, 'filters_2': 64, 'kernel_size': 2, 'dense_units': 190, 'dropout_rate': 0.046, 'learning_rate': 0.0017538805018417621, 'batch_size': 16}
+ [PSO GA+PSO+NN seed 77] Iter 03/10 | gbest F1=0.9154 | iter best=0.9154 mean=0.7546 | w=0.789 | {'filters_1': 23, 'filters_2': 60, 'kernel_size': 2, 'dense_units': 181, 'dropout_rate': 0.04, 'learning_rate': 0.003499451670283573, 'batch_size': 16}
+ [PSO GA+PSO+NN seed 77] Iter 04/10 | gbest F1=0.9154 | iter best=0.9150 mean=0.6292 | w=0.733 | {'filters_1': 23, 'filters_2': 60, 'kernel_size': 2, 'dense_units': 181, 'dropout_rate': 0.04, 'learning_rate': 0.003499451670283573, 'batch_size': 16}
+ [PSO GA+PSO+NN seed 77] Iter 05/10 | gbest F1=0.9154 | iter best=0.9105 mean=0.6917 | w=0.678 | {'filters_1': 23, 'filters_2': 60, 'kernel_size': 2, 'dense_units': 181, 'dropout_rate': 0.04, 'learning_rate': 0.003499451670283573, 'batch_size': 16}
+ [PSO GA+PSO+NN seed 77] Iter 06/10 | gbest F1=0.9436 | iter best=0.9436 mean=0.7284 | w=0.622 | {'filters_1': 26, 'filters_2': 61, 'kernel_size': 2, 'dense_units': 191, 'dropout_rate': 0.1, 'learning_rate': 0.0020558905959841426, 'batch_size': 16}
+ [PSO GA+PSO+NN seed 77] Iter 07/10 | gbest F1=0.9436 | iter best=0.9281 mean=0.8046 | w=0.567 | {'filters_1': 26, 'filters_2': 61, 'kernel_size': 2, 'dense_units': 191, 'dropout_rate': 0.1, 'learning_rate': 0.0020558905959841426, 'batch_size': 16}
+ [PSO GA+PSO+NN seed 77] Iter 08/10 | gbest F1=0.9436 | iter best=0.8826 mean=0.7199 | w=0.511 | {'filters_1': 26, 'filters_2': 61, 'kernel_size': 2, 'dense_units': 191, 'dropout_rate': 0.1, 'learning_rate': 0.0020558905959841426, 'batch_size': 16}
+ [PSO GA+PSO+NN seed 77] Iter 09/10 | gbest F1=0.9436 | iter best=0.9206 mean=0.8358 | w=0.456 | {'filters_1': 26, 'filters_2': 61, 'kernel_size': 2, 'dense_units': 191, 'dropout_rate': 0.1, 'learning_rate': 0.0020558905959841426, 'batch_size': 16}
+ [PSO GA+PSO+NN seed 77] Iter 10/10 | gbest F1=0.9436 | iter best=0.8292 mean=0.7064 | w=0.400 | {'filters_1': 26, 'filters_2': 61, 'kernel_size': 2, 'dense_units': 191, 'dropout_rate': 0.1, 'learning_rate': 0.0020558905959841426, 'batch_size': 16}
+ [PSO GA+PSO+NN seed 77] Stop: gbest stagnan 4 iterasi.
+GA+PSO+NN seed 77: best F1=0.9436 | {'filters_1': 26, 'filters_2': 61, 'kernel_size': 2, 'dense_units': 191, 'dropout_rate': 0.1, 'learning_rate': 0.0020558905959841426, 'batch_size': 16} | 863.28 s
+
+=== GA+PSO+NN | seed 123 | 8 sensor ===
+ [PSO GA+PSO+NN seed 123] Iter 01/10 | gbest F1=0.7841 | iter best=0.7841 mean=0.5012 | w=0.900 | {'filters_1': 99, 'filters_2': 87, 'kernel_size': 7, 'dense_units': 72, 'dropout_rate': 0.4, 'learning_rate': 0.0010864256236170656, 'batch_size': 32}
+ [PSO GA+PSO+NN seed 123] Iter 02/10 | gbest F1=0.7841 | iter best=0.7448 mean=0.5027 | w=0.844 | {'filters_1': 99, 'filters_2': 87, 'kernel_size': 7, 'dense_units': 72, 'dropout_rate': 0.4, 'learning_rate': 0.0010864256236170656, 'batch_size': 32}
+ [PSO GA+PSO+NN seed 123] Iter 03/10 | gbest F1=0.7841 | iter best=0.7811 mean=0.5908 | w=0.789 | {'filters_1': 99, 'filters_2': 87, 'kernel_size': 7, 'dense_units': 72, 'dropout_rate': 0.4, 'learning_rate': 0.0010864256236170656, 'batch_size': 32}
+ [PSO GA+PSO+NN seed 123] Iter 04/10 | gbest F1=0.8025 | iter best=0.8025 mean=0.6151 | w=0.733 | {'filters_1': 86, 'filters_2': 54, 'kernel_size': 5, 'dense_units': 64, 'dropout_rate': 0.348, 'learning_rate': 0.0021428906011200584, 'batch_size': 32}
+ [PSO GA+PSO+NN seed 123] Iter 05/10 | gbest F1=0.8374 | iter best=0.8374 mean=0.7085 | w=0.678 | {'filters_1': 90, 'filters_2': 69, 'kernel_size': 5, 'dense_units': 101, 'dropout_rate': 0.389, 'learning_rate': 0.001333521432163324, 'batch_size': 32}
+ [PSO GA+PSO+NN seed 123] Iter 06/10 | gbest F1=0.8675 | iter best=0.8675 mean=0.6977 | w=0.622 | {'filters_1': 83, 'filters_2': 67, 'kernel_size': 4, 'dense_units': 115, 'dropout_rate': 0.393, 'learning_rate': 0.00248885731828239, 'batch_size': 32}
+ [PSO GA+PSO+NN seed 123] Iter 07/10 | gbest F1=0.8675 | iter best=0.7761 mean=0.5373 | w=0.567 | {'filters_1': 83, 'filters_2': 67, 'kernel_size': 4, 'dense_units': 115, 'dropout_rate': 0.393, 'learning_rate': 0.00248885731828239, 'batch_size': 32}
+ [PSO GA+PSO+NN seed 123] Iter 08/10 | gbest F1=0.8675 | iter best=0.7111 mean=0.6134 | w=0.511 | {'filters_1': 83, 'filters_2': 67, 'kernel_size': 4, 'dense_units': 115, 'dropout_rate': 0.393, 'learning_rate': 0.00248885731828239, 'batch_size': 32}
+ [PSO GA+PSO+NN seed 123] Iter 09/10 | gbest F1=0.8675 | iter best=0.7929 mean=0.6963 | w=0.456 | {'filters_1': 83, 'filters_2': 67, 'kernel_size': 4, 'dense_units': 115, 'dropout_rate': 0.393, 'learning_rate': 0.00248885731828239, 'batch_size': 32}
+ [PSO GA+PSO+NN seed 123] Iter 10/10 | gbest F1=0.8931 | iter best=0.8931 mean=0.5430 | w=0.400 | {'filters_1': 92, 'filters_2': 66, 'kernel_size': 4, 'dense_units': 114, 'dropout_rate': 0.369, 'learning_rate': 0.00159220872705117, 'batch_size': 32}
+GA+PSO+NN seed 123: best F1=0.8931 | {'filters_1': 92, 'filters_2': 66, 'kernel_size': 4, 'dense_units': 114, 'dropout_rate': 0.369, 'learning_rate': 0.00159220872705117, 'batch_size': 32} | 883.69 s
+PSO selesai: {'best': 0.9436, 'mean': 0.9229333333333334, 'std': 0.021611468149007267} {'filters_1': 26, 'filters_2': 61, 'kernel_size': 2, 'dense_units': 191, 'dropout_rate': 0.1, 'learning_rate': 0.0020558905959841426, 'batch_size': 16}
+GA+NN seed 42: val F1=0.8750 test F1=0.9263 test acc=0.9849 t=22.835s ep=60
+GA+NN seed 77: val F1=0.7836 test F1=0.7040 test acc=0.9215 t=12.564s ep=32
+GA+NN seed 123: val F1=0.8581 test F1=0.7173 test acc=0.9789 t=22.529s ep=60
+GA+PSO+NN seed 42: val F1=0.9297 test F1=0.9242 test acc=0.9849 t=24.379s ep=44
+GA+PSO+NN seed 77: val F1=0.9958 test F1=0.9635 test acc=0.9940 t=25.288s ep=44
+GA+PSO+NN seed 123: val F1=0.9321 test F1=0.8245 test acc=0.9849 t=22.295s ep=39
+A Baseline NN  n=17 acc=0.9305±0.0250 F1m=0.6584±0.0934
+B GA+NN        n= 8 acc=0.9617±0.0286 F1m=0.7826±0.1018
+C PSO+NN       n=17 acc=0.9577±0.0074 F1m=0.7729±0.0807
+D GA+PSO+NN    n= 8 acc=0.9879±0.0043 F1m=0.9041±0.0585

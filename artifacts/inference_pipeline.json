@@ -1,0 +1,207 @@
+{
+  "sensor_specs": [
+    {
+      "name": "PS1",
+      "freq_hz": 100,
+      "desc": "Pressure 1 (bar)"
+    },
+    {
+      "name": "PS2",
+      "freq_hz": 100,
+      "desc": "Pressure 2 (bar)"
+    },
+    {
+      "name": "PS3",
+      "freq_hz": 100,
+      "desc": "Pressure 3 (bar)"
+    },
+    {
+      "name": "PS4",
+      "freq_hz": 100,
+      "desc": "Pressure 4 (bar)"
+    },
+    {
+      "name": "PS5",
+      "freq_hz": 100,
+      "desc": "Pressure 5 (bar)"
+    },
+    {
+      "name": "PS6",
+      "freq_hz": 100,
+      "desc": "Pressure 6 (bar)"
+    },
+    {
+      "name": "EPS1",
+      "freq_hz": 100,
+      "desc": "Motor Power (W)"
+    },
+    {
+      "name": "FS1",
+      "freq_hz": 10,
+      "desc": "Volume Flow 1 (l/min)"
+    },
+    {
+      "name": "FS2",
+      "freq_hz": 10,
+      "desc": "Volume Flow 2 (l/min)"
+    },
+    {
+      "name": "TS1",
+      "freq_hz": 1,
+      "desc": "Temperature 1 (\u00b0C)"
+    },
+    {
+      "name": "TS2",
+      "freq_hz": 1,
+      "desc": "Temperature 2 (\u00b0C)"
+    },
+    {
+      "name": "TS3",
+      "freq_hz": 1,
+      "desc": "Temperature 3 (\u00b0C)"
+    },
+    {
+      "name": "TS4",
+      "freq_hz": 1,
+      "desc": "Temperature 4 (\u00b0C)"
+    },
+    {
+      "name": "VS1",
+      "freq_hz": 1,
+      "desc": "Vibration (mm/s)"
+    },
+    {
+      "name": "CE",
+      "freq_hz": 1,
+      "desc": "Cooling Efficiency (%)"
+    },
+    {
+      "name": "CP",
+      "freq_hz": 1,
+      "desc": "Cooling Power (kW)"
+    },
+    {
+      "name": "SE",
+      "freq_hz": 1,
+      "desc": "Efficiency Factor (%)"
+    }
+  ],
+  "time_steps": 60,
+  "resampling": "rata-rata per 1 detik -> 60 x 17",
+  "scaler": "artifacts/scaler_17ch.pkl (StandardScaler per channel, fit pada train 17 channel; subset diambil SETELAH scaling)",
+  "class_names": [
+    "Healthy",
+    "Minor Degradation",
+    "Maintenance Required",
+    "Critical"
+  ],
+  "models": {
+    "Baseline NN": {
+      "file": "artifacts/models/A_baseline_1dcnn.keras",
+      "sensor_idx": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16
+      ],
+      "hparams": {
+        "filters_1": 32,
+        "filters_2": 64,
+        "kernel_size": 3,
+        "dense_units": 64,
+        "dropout_rate": 0.3,
+        "learning_rate": 0.001,
+        "batch_size": 32
+      }
+    },
+    "GA+NN": {
+      "file": "artifacts/models/B_ga_1dcnn.keras",
+      "sensor_idx": [
+        0,
+        2,
+        4,
+        7,
+        8,
+        13,
+        14,
+        16
+      ],
+      "hparams": {
+        "filters_1": 32,
+        "filters_2": 64,
+        "kernel_size": 3,
+        "dense_units": 64,
+        "dropout_rate": 0.3,
+        "learning_rate": 0.001,
+        "batch_size": 32
+      }
+    },
+    "PSO+NN": {
+      "file": "artifacts/models/C_pso_1dcnn.keras",
+      "sensor_idx": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16
+      ],
+      "hparams": {
+        "filters_1": 54,
+        "filters_2": 105,
+        "kernel_size": 7,
+        "dense_units": 226,
+        "dropout_rate": 0.1,
+        "learning_rate": 0.001425607593602188,
+        "batch_size": 32
+      }
+    },
+    "GA+PSO+NN": {
+      "file": "artifacts/models/D_ga_pso_1dcnn.keras",
+      "sensor_idx": [
+        0,
+        2,
+        4,
+        7,
+        8,
+        13,
+        14,
+        16
+      ],
+      "hparams": {
+        "filters_1": 26,
+        "filters_2": 61,
+        "kernel_size": 2,
+        "dense_units": 191,
+        "dropout_rate": 0.1,
+        "learning_rate": 0.0020558905959841426,
+        "batch_size": 16
+      }
+    }
+  },
+  "final_model_for_dashboard": "GA+PSO+NN"
+}

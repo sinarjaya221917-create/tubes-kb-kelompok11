@@ -1,0 +1,17 @@
+# Dataset UCI (±75 MB) tidak disimpan di repo; unduh ke data/raw/
+data/raw/*
+!data/raw/PUT_DATASET_HERE.txt
+data/processed/
+
+# Laporan PDF/DOCX disimpan di Google Drive kelompok
+*.pdf
+*.docx
+
+# Python / lingkungan
+__pycache__/
+*.pyc
+.venv/
+venv/
+.ipynb_checkpoints/
+.DS_Store
+.streamlit/secrets.toml
