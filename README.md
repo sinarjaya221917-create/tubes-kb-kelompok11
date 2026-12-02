@@ -6,6 +6,7 @@ Pipeline: resampling 1 Hz (60×17) → StandardScaler (fit train) → GA seleksi
 ## Struktur
 ```
 app.py                     Dashboard Streamlit (8 tab; PSO, NN, Prediction beta, Model Comparison terisi)
+run_w12_baseline.py        Minggu 12 asli: EDA + split + baseline 1D-CNN 17 sensor -> artifacts/w12_baseline_results.json
 run_w12_eda_summary.py     Membuat artifacts/w12_eda_summary.json (EDA, tanpa training)
 run_w13_ga.py              GA 3 seed -> artifacts/w13_ga_results.json
 run_w14_pso.py             PSO 3 seed untuk PSO+NN (17 sensor) & GA+PSO+NN (subset GA) -> artifacts/w14_pso_results.json
