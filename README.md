@@ -3,7 +3,7 @@
 Intelligent Hydraulic Predictive Maintenance — UCI ID 447 (Condition Monitoring of Hydraulic Systems).
 Pipeline: resampling 1 Hz (60×17) → StandardScaler (fit train) → GA seleksi sensor → PSO tuning 1D-CNN → 1D-CNN → Fuzzy Inference System (keputusan pemeliharaan).
 
-**Dashboard online:** _URL Streamlit_ (lihat bagian Deploy).
+**Dashboard online:** https://kecerdasan-buatan-k11.streamlit.app/
 
 ## Struktur
 ```
