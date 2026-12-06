@@ -9,7 +9,7 @@ import subprocess
 import tempfile
 
 os.chdir(os.path.dirname(os.path.abspath(__file__)))
-URL = os.environ.get("STREAMLIT_URL", "[URL Streamlit diisi setelah deploy]")
+URL = os.environ.get("STREAMLIT_URL", "https://kecerdasan-buatan-k11.streamlit.app/")
 REPO = "https://github.com/sinarjaya221917-create/tubes-kb-kelompok11"
 fz = json.load(open("artifacts/w15_fuzzy_results.json"))
 cmp_ = json.load(open("artifacts/w14_comparison_results.json"))
