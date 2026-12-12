@@ -37,6 +37,29 @@ pso_res = load_json("artifacts/w14_pso_results.json")
 cmp_res = load_json("artifacts/w14_comparison_results.json")
 pipe = load_json("artifacts/inference_pipeline.json")
 fz_res = load_json("artifacts/w15_fuzzy_results.json")
+audit = load_json("artifacts/w16_label_audit.json")
+
+SENSOR_ATTR = [
+    ("PS1", "Tekanan", "bar", "100 Hz", 6000, "fisik"), ("PS2", "Tekanan", "bar", "100 Hz", 6000, "fisik"),
+    ("PS3", "Tekanan", "bar", "100 Hz", 6000, "fisik"), ("PS4", "Tekanan", "bar", "100 Hz", 6000, "fisik"),
+    ("PS5", "Tekanan", "bar", "100 Hz", 6000, "fisik"), ("PS6", "Tekanan", "bar", "100 Hz", 6000, "fisik"),
+    ("EPS1", "Daya motor", "W", "100 Hz", 6000, "fisik"), ("FS1", "Laju aliran volume", "L/min", "10 Hz", 600, "fisik"),
+    ("FS2", "Laju aliran volume", "L/min", "10 Hz", 600, "fisik"), ("TS1", "Temperatur", "°C", "1 Hz", 60, "fisik"),
+    ("TS2", "Temperatur", "°C", "1 Hz", 60, "fisik"), ("TS3", "Temperatur", "°C", "1 Hz", 60, "fisik"),
+    ("TS4", "Temperatur", "°C", "1 Hz", 60, "fisik"), ("VS1", "Getaran", "mm/s", "1 Hz", 60, "fisik"),
+    ("CE", "Efisiensi pendinginan", "%", "1 Hz", 60, "virtual"), ("CP", "Daya pendinginan", "kW", "1 Hz", 60, "virtual"),
+    ("SE", "Faktor efisiensi", "%", "1 Hz", 60, "fisik"),
+]
+CLASS_DEF = [
+    {"Kelas": "0 — Healthy", "Syarat (komponen terburuk)": "Semua normal: Cooler 100%, Valve 100%, Pump 0, Accumulator 130 bar",
+     "Arti operasional": "Layak operasi, tidak perlu tindakan"},
+    {"Kelas": "1 — Minor Degradation", "Syarat (komponen terburuk)": "Tingkat 1: Cooler 20% / Valve 90% / Pump 1 / Accumulator 115 bar",
+     "Arti operasional": "Penurunan ringan, pantau & jadwalkan inspeksi"},
+    {"Kelas": "2 — Maintenance Required", "Syarat (komponen terburuk)": "Tingkat 2: Valve 80% / Accumulator 100 bar",
+     "Arti operasional": "Degradasi nyata, jadwalkan perawatan"},
+    {"Kelas": "3 — Critical", "Syarat (komponen terburuk)": "Tingkat 3: Cooler 3% / Valve 73% / Pump 2 / Accumulator 90 bar",
+     "Arti operasional": "Mendekati gagal total, hentikan & perbaiki segera"},
+]
 
 tabs = st.tabs([
     "1. Overview", "2. Dataset Explorer", "3. GA Optimization", "4. PSO Optimization",
@@ -91,12 +114,56 @@ with tabs[1]:
         with c1:
             dist_df = pd.DataFrame(list(eda["class_distribution"].items()), columns=["Kondisi Sistem", "Jumlah Siklus"])
             st.plotly_chart(px.bar(dist_df, x="Kondisi Sistem", y="Jumlah Siklus", color="Kondisi Sistem",
+                                   color_discrete_map={"Healthy": "#0aac23", "Minor Degradation": "#fbb315",
+                                                       "Maintenance Required": "#f18a59", "Critical": "#dc3c3d"},
+                                   text="Jumlah Siklus",
                                    title="Distribusi Kelas Target (4 Status Kesehatan)"), width="stretch")
         with c2:
             st.markdown("**Statistik Deskriptif 17 Channel Sensor (Setelah Resampling 1 Hz)**")
             st.dataframe(pd.DataFrame(eda["sensor_stats"]), width="stretch", height=360)
     else:
         st.warning("Jalankan `python run_w12_baseline.py` terlebih dahulu untuk memuat hasil EDA.")
+
+    st.markdown("#### Atribut per sensor (dari `description.txt` & `documentation.txt` UCI)")
+    st.caption("Satu siklus = beban konstan 60 detik. Berkas mentah: baris = siklus, kolom = titik waktu. "
+               "Total 43.680 atribut/siklus; pada pipeline semua kanal dirata-ratakan per detik menjadi 60 × 17. "
+               "Penjelasan lengkap: data/raw/README.md di repo.")
+    st.dataframe(pd.DataFrame(SENSOR_ATTR, columns=["Sensor", "Besaran fisik", "Satuan", "Sampling",
+                                                     "Kolom per siklus", "Jenis"]),
+                 width="stretch", hide_index=True, height=35 * 18 + 3)
+
+    st.markdown("#### Definisi 4 status kesehatan (label target)")
+    st.markdown("UCI tidak menyediakan kelas Healthy/Critical; `profile.txt` hanya memuat kondisi 4 komponen. "
+                "Setiap komponen diberi tingkat 0–3, lalu **status sistem = tingkat komponen terburuk** "
+                "(`y = max(cooler, valve, pump, accumulator)`).")
+    dfc = pd.DataFrame(CLASS_DEF)
+    if eda:
+        tot = sum(eda["class_distribution"].values())
+        dfc["Jumlah siklus"] = list(eda["class_distribution"].values())
+        dfc["Proporsi"] = [f"{100 * v / tot:.2f}%" for v in eda["class_distribution"].values()]
+    st.dataframe(dfc, width="stretch", hide_index=True)
+    st.dataframe(pd.DataFrame({
+        "Tingkat": ["0 Normal", "1 Ringan", "2 Sedang", "3 Kritis"],
+        "Cooler": ["100%", "20%", "—", "3%"], "Valve": ["100%", "90%", "80%", "73%"],
+        "Pump leakage": ["0", "1", "—", "2"], "Accumulator": ["130 bar", "115 bar", "100 bar", "90 bar"]}),
+        width="stretch", hide_index=True)
+
+    if audit:
+        st.markdown("#### Audit label: adakah anomali *Critical = Healthy*?")
+        cp = audit["check_profile"]
+        a1, a2, a3 = st.columns(3)
+        a1.metric("Healthy dengan komponen tidak normal", len(cp["healthy_but_component_not_optimal"]))
+        a2.metric("Critical tanpa komponen kritis", len(cp["critical_without_component_at_failure"]))
+        a3.metric("Critical diprediksi Healthy (model D, 2.205 siklus)", len(audit["anomalies_critical_vs_healthy"]))
+        for an in audit["anomalies_critical_vs_healthy"]:
+            ref = audit["physical_reference"]
+            st.info(f"Siklus #{an['cycle']} ({an['split']} set): label **{an['label']}** (profile {an['profile'][:4]}, "
+                    f"stable flag {an['profile'][4]}), model D memprediksi **{an['pred_D']}**. Sinyal masih seperti kondisi sehat: "
+                    f"CE {an['CE_mean']}% dan TS1 {an['TS1_mean']} °C (Healthy: {ref['CE_mean_healthy']}% / {ref['TS1_mean_healthy']} °C; "
+                    f"cooler 3% tunak: {ref['CE_mean_cooler3_stable']}% / {ref['TS1_mean_cooler3_stable']} °C). "
+                    "Ini siklus pertama eksperimen saat sistem belum tunak, jadi anomali transien, bukan salah label.")
+        if os.path.exists("reports/figures/w16_label_audit.png"):
+            st.image("reports/figures/w16_label_audit.png", width="stretch")
 
 # --- TAB 3: GA OPTIMIZATION ---
 with tabs[2]:
@@ -410,6 +477,24 @@ with tabs[7]:
                            "Under-alarm": t["under_alarm_rate"], "Over-alarm": t["over_alarm_rate"],
                            "Val F1-macro": r["val"]["f1_macro"]})
             st.dataframe(pd.DataFrame(ab), width="stretch", hide_index=True)
+            abd = pd.DataFrame(ab)
+            abd["Label"] = abd["Kode"] + " · " + abd["Sistem"]
+            abl = abd.melt(id_vars=["Kode", "Label"], value_vars=["Accuracy", "F1-macro", "Recall Critical"],
+                           var_name="Metrik", value_name="Nilai")
+            g1, g2 = st.columns([1.4, 1])
+            with g1:
+                fig_ab = px.bar(abl, x="Kode", y="Nilai", color="Metrik", barmode="group", hover_name="Label",
+                                color_discrete_sequence=["#257de0", "#f47230", "#00b894"],
+                                title="Grafik ablation: Accuracy, F1-macro, Recall Critical (test set)")
+                fig_ab.update_yaxes(range=[0.6, 1.02])
+                st.plotly_chart(fig_ab, width="stretch")
+            with g2:
+                alm = abd.melt(id_vars=["Kode", "Label"], value_vars=["Under-alarm", "Over-alarm"],
+                               var_name="Jenis", value_name="Laju")
+                alm["Laju (%)"] = alm["Laju"] * 100
+                st.plotly_chart(px.bar(alm, x="Kode", y="Laju (%)", color="Jenis", barmode="group", hover_name="Label",
+                                       color_discrete_map={"Under-alarm": "#f47230", "Over-alarm": "#1b64be"},
+                                       title="Laju salah alarm (%)"), width="stretch")
             st.caption("Under-alarm = keputusan lebih ringan dari kondisi aktual (berbahaya); over-alarm = lebih berat (konservatif). "
                        "Nilai checkpoint tunggal, berbeda dari mean ± 3 seed di atas.")
             nst = pd.DataFrame([{"Noise (× std train)": r["noise_std_factor"], "Sistem": n, **v}

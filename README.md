@@ -50,6 +50,16 @@ Model B (GA+NN) dan D (GA+PSO+NN) dilatih ulang memakai subset sensor GA **asli 
 menggantikan hasil GA ulang 1 Des (7 sensor: PS1, PS5, FS2, TS1, TS4, CE, SE) yang kini diarsipkan di `artifacts/ga_rerun_dec1/`.
 Model A dan C tidak bergantung pada GA sehingga tidak berubah.
 
+## Revisi laporan akhir (Des 2026)
+
+- `data/raw/README.md` + `description.txt` + `documentation.txt`: penjelasan dataset, atribut per sensor, kolom `profile.txt`,
+  definisi 4 status kesehatan dan distribusinya.
+- `run_w16_label_audit.py` → `artifacts/w16_label_audit.json`, `reports/figures/w16_label_audit.png`: cek anomali
+  *Critical = Healthy* (hasil: label konsisten; 1 anomali transien, siklus #0).
+- `make_w16_figures.py` → `reports/figures/w16_ablation_chart.png`, `reports/figures/w16_class_distribution.png`.
+- Dashboard: tab Dataset Explorer menampilkan atribut sensor, definisi kelas, dan audit label; tab Model Comparison
+  menampilkan grafik ablation. Tangkapan layar ada di `reports/figures/streamlit/`.
+
 ## Deploy ke Streamlit Community Cloud (demo UAS)
 1. Buka https://share.streamlit.io lalu masuk dengan akun GitHub yang punya akses ke repo ini.
 2. Klik **Create app** → **Deploy a public app from GitHub**.
