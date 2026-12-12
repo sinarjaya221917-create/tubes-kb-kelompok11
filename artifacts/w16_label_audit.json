@@ -1,0 +1,666 @@
+{
+  "description": "Audit label W16: cek anomali Critical = Healthy (profil komponen, kedekatan sinyal, stable flag, prediksi model D)",
+  "label_rule": "kelas = kondisi komponen terburuk; Healthy hanya jika Cooler 100%, Valve 100%, Pump 0, Accumulator 130 bar",
+  "class_distribution": {
+    "Healthy": 21,
+    "Minor Degradation": 187,
+    "Maintenance Required": 224,
+    "Critical": 1773
+  },
+  "healthy_cycles": [
+    1664,
+    1665,
+    1666,
+    1667,
+    1668,
+    1669,
+    1670,
+    1671,
+    1672,
+    1673,
+    1756,
+    1787,
+    1788,
+    1789,
+    1790,
+    1791,
+    1792,
+    1793,
+    1794,
+    1795,
+    1796
+  ],
+  "check_profile": {
+    "healthy_but_component_not_optimal": [],
+    "all_optimal_but_not_healthy": [],
+    "critical_without_component_at_failure": []
+  },
+  "critical_cause_counts": {
+    "Accumulator": 553,
+    "Cooler": 416,
+    "Pump leakage": 186,
+    "Valve": 120,
+    "Cooler+Pump leakage": 93,
+    "Cooler+Accumulator": 72,
+    "Pump leakage+Accumulator": 62,
+    "Cooler+Valve": 60,
+    "Valve+Pump leakage": 60,
+    "Valve+Accumulator": 40,
+    "Cooler+Pump leakage+Accumulator": 31,
+    "Cooler+Valve+Pump leakage": 30,
+    "Cooler+Valve+Accumulator": 20,
+    "Valve+Pump leakage+Accumulator": 20,
+    "Cooler+Valve+Pump leakage+Accumulator": 10
+  },
+  "critical_accumulator_only_n": 230,
+  "stable_flag_by_class": {
+    "Healthy": {
+      "0": 10,
+      "1": 11
+    },
+    "Minor Degradation": {
+      "0": 150,
+      "1": 37
+    },
+    "Maintenance Required": {
+      "0": 200,
+      "1": 24
+    },
+    "Critical": {
+      "0": 1089,
+      "1": 684
+    }
+  },
+  "healthy_nearest_neighbours": [
+    {
+      "cycle": 1664,
+      "stable_flag": 1,
+      "nn5_labels": [
+        "Healthy",
+        "Critical",
+        "Critical",
+        "Critical",
+        "Healthy"
+      ],
+      "n_critical_in_nn5": 3,
+      "nn1_profile": [
+        100,
+        100,
+        0,
+        130
+      ]
+    },
+    {
+      "cycle": 1665,
+      "stable_flag": 1,
+      "nn5_labels": [
+        "Healthy",
+        "Critical",
+        "Critical",
+        "Critical",
+        "Healthy"
+      ],
+      "n_critical_in_nn5": 3,
+      "nn1_profile": [
+        100,
+        100,
+        0,
+        130
+      ]
+    },
+    {
+      "cycle": 1666,
+      "stable_flag": 1,
+      "nn5_labels": [
+        "Healthy",
+        "Healthy",
+        "Healthy",
+        "Healthy",
+        "Healthy"
+      ],
+      "n_critical_in_nn5": 0,
+      "nn1_profile": [
+        100,
+        100,
+        0,
+        130
+      ]
+    },
+    {
+      "cycle": 1667,
+      "stable_flag": 1,
+      "nn5_labels": [
+        "Healthy",
+        "Healthy",
+        "Healthy",
+        "Healthy",
+        "Healthy"
+      ],
+      "n_critical_in_nn5": 0,
+      "nn1_profile": [
+        100,
+        100,
+        0,
+        130
+      ]
+    },
+    {
+      "cycle": 1668,
+      "stable_flag": 1,
+      "nn5_labels": [
+        "Healthy",
+        "Healthy",
+        "Healthy",
+        "Healthy",
+        "Healthy"
+      ],
+      "n_critical_in_nn5": 0,
+      "nn1_profile": [
+        100,
+        100,
+        0,
+        130
+      ]
+    },
+    {
+      "cycle": 1669,
+      "stable_flag": 1,
+      "nn5_labels": [
+        "Healthy",
+        "Healthy",
+        "Healthy",
+        "Healthy",
+        "Healthy"
+      ],
+      "n_critical_in_nn5": 0,
+      "nn1_profile": [
+        100,
+        100,
+        0,
+        130
+      ]
+    },
+    {
+      "cycle": 1670,
+      "stable_flag": 1,
+      "nn5_labels": [
+        "Healthy",
+        "Healthy",
+        "Healthy",
+        "Healthy",
+        "Healthy"
+      ],
+      "n_critical_in_nn5": 0,
+      "nn1_profile": [
+        100,
+        100,
+        0,
+        130
+      ]
+    },
+    {
+      "cycle": 1671,
+      "stable_flag": 1,
+      "nn5_labels": [
+        "Healthy",
+        "Healthy",
+        "Healthy",
+        "Healthy",
+        "Healthy"
+      ],
+      "n_critical_in_nn5": 0,
+      "nn1_profile": [
+        100,
+        100,
+        0,
+        130
+      ]
+    },
+    {
+      "cycle": 1672,
+      "stable_flag": 1,
+      "nn5_labels": [
+        "Healthy",
+        "Healthy",
+        "Healthy",
+        "Healthy",
+        "Healthy"
+      ],
+      "n_critical_in_nn5": 0,
+      "nn1_profile": [
+        100,
+        100,
+        0,
+        130
+      ]
+    },
+    {
+      "cycle": 1673,
+      "stable_flag": 1,
+      "nn5_labels": [
+        "Healthy",
+        "Healthy",
+        "Healthy",
+        "Healthy",
+        "Healthy"
+      ],
+      "n_critical_in_nn5": 0,
+      "nn1_profile": [
+        100,
+        100,
+        0,
+        130
+      ]
+    },
+    {
+      "cycle": 1756,
+      "stable_flag": 1,
+      "nn5_labels": [
+        "Critical",
+        "Critical",
+        "Minor Degradation",
+        "Critical",
+        "Maintenance Required"
+      ],
+      "n_critical_in_nn5": 3,
+      "nn1_profile": [
+        100,
+        100,
+        0,
+        90
+      ]
+    },
+    {
+      "cycle": 1787,
+      "stable_flag": 0,
+      "nn5_labels": [
+        "Minor Degradation",
+        "Minor Degradation",
+        "Minor Degradation",
+        "Minor Degradation",
+        "Minor Degradation"
+      ],
+      "n_critical_in_nn5": 0,
+      "nn1_profile": [
+        100,
+        90,
+        0,
+        130
+      ]
+    },
+    {
+      "cycle": 1788,
+      "stable_flag": 0,
+      "nn5_labels": [
+        "Minor Degradation",
+        "Healthy",
+        "Healthy",
+        "Healthy",
+        "Maintenance Required"
+      ],
+      "n_critical_in_nn5": 0,
+      "nn1_profile": [
+        100,
+        90,
+        0,
+        130
+      ]
+    },
+    {
+      "cycle": 1789,
+      "stable_flag": 0,
+      "nn5_labels": [
+        "Healthy",
+        "Minor Degradation",
+        "Minor Degradation",
+        "Healthy",
+        "Maintenance Required"
+      ],
+      "n_critical_in_nn5": 0,
+      "nn1_profile": [
+        100,
+        100,
+        0,
+        130
+      ]
+    },
+    {
+      "cycle": 1790,
+      "stable_flag": 0,
+      "nn5_labels": [
+        "Minor Degradation",
+        "Minor Degradation",
+        "Healthy",
+        "Healthy",
+        "Healthy"
+      ],
+      "n_critical_in_nn5": 0,
+      "nn1_profile": [
+        100,
+        100,
+        0,
+        115
+      ]
+    },
+    {
+      "cycle": 1791,
+      "stable_flag": 0,
+      "nn5_labels": [
+        "Healthy",
+        "Healthy",
+        "Healthy",
+        "Healthy",
+        "Minor Degradation"
+      ],
+      "n_critical_in_nn5": 0,
+      "nn1_profile": [
+        100,
+        100,
+        0,
+        130
+      ]
+    },
+    {
+      "cycle": 1792,
+      "stable_flag": 0,
+      "nn5_labels": [
+        "Healthy",
+        "Healthy",
+        "Healthy",
+        "Minor Degradation",
+        "Minor Degradation"
+      ],
+      "n_critical_in_nn5": 0,
+      "nn1_profile": [
+        100,
+        100,
+        0,
+        130
+      ]
+    },
+    {
+      "cycle": 1793,
+      "stable_flag": 0,
+      "nn5_labels": [
+        "Healthy",
+        "Healthy",
+        "Healthy",
+        "Healthy",
+        "Healthy"
+      ],
+      "n_critical_in_nn5": 0,
+      "nn1_profile": [
+        100,
+        100,
+        0,
+        130
+      ]
+    },
+    {
+      "cycle": 1794,
+      "stable_flag": 0,
+      "nn5_labels": [
+        "Healthy",
+        "Healthy",
+        "Healthy",
+        "Healthy",
+        "Healthy"
+      ],
+      "n_critical_in_nn5": 0,
+      "nn1_profile": [
+        100,
+        100,
+        0,
+        130
+      ]
+    },
+    {
+      "cycle": 1795,
+      "stable_flag": 0,
+      "nn5_labels": [
+        "Healthy",
+        "Minor Degradation",
+        "Minor Degradation",
+        "Healthy",
+        "Minor Degradation"
+      ],
+      "n_critical_in_nn5": 0,
+      "nn1_profile": [
+        100,
+        100,
+        0,
+        130
+      ]
+    },
+    {
+      "cycle": 1796,
+      "stable_flag": 0,
+      "nn5_labels": [
+        "Minor Degradation",
+        "Healthy",
+        "Minor Degradation",
+        "Minor Degradation",
+        "Minor Degradation"
+      ],
+      "n_critical_in_nn5": 0,
+      "nn1_profile": [
+        100,
+        90,
+        0,
+        130
+      ]
+    }
+  ],
+  "critical_whose_nn1_is_healthy": [],
+  "sensor_gap_healthy_vs_critical_acc_only": {
+    "PS1": {
+      "healthy_mean": 161.0767,
+      "critical_acc_only_mean": 160.9646,
+      "diff_in_std": -0.024
+    },
+    "PS2": {
+      "healthy_mean": 109.6647,
+      "critical_acc_only_mean": 109.5337,
+      "diff_in_std": -0.026
+    },
+    "PS3": {
+      "healthy_mean": 2.0042,
+      "critical_acc_only_mean": 1.9977,
+      "diff_in_std": -0.026
+    },
+    "PS4": {
+      "healthy_mean": 10.0444,
+      "critical_acc_only_mean": 2.8295,
+      "diff_in_std": -1.686
+    },
+    "PS5": {
+      "healthy_mean": 9.8816,
+      "critical_acc_only_mean": 9.9301,
+      "diff_in_std": 0.084
+    },
+    "PS6": {
+      "healthy_mean": 9.7648,
+      "critical_acc_only_mean": 9.8111,
+      "diff_in_std": 0.084
+    },
+    "EPS1": {
+      "healthy_mean": 2542.2983,
+      "critical_acc_only_mean": 2542.0671,
+      "diff_in_std": -0.003
+    },
+    "FS1": {
+      "healthy_mean": 6.7079,
+      "critical_acc_only_mean": 6.6884,
+      "diff_in_std": -0.019
+    },
+    "FS2": {
+      "healthy_mean": 10.175,
+      "critical_acc_only_mean": 10.1527,
+      "diff_in_std": -0.05
+    },
+    "TS1": {
+      "healthy_mean": 35.9405,
+      "critical_acc_only_mean": 35.7575,
+      "diff_in_std": -0.023
+    },
+    "TS2": {
+      "healthy_mean": 41.5749,
+      "critical_acc_only_mean": 41.4053,
+      "diff_in_std": -0.023
+    },
+    "TS3": {
+      "healthy_mean": 38.8454,
+      "critical_acc_only_mean": 38.7439,
+      "diff_in_std": -0.014
+    },
+    "TS4": {
+      "healthy_mean": 30.9417,
+      "critical_acc_only_mean": 30.7493,
+      "diff_in_std": -0.024
+    },
+    "VS1": {
+      "healthy_mean": 0.55,
+      "critical_acc_only_mean": 0.5593,
+      "diff_in_std": 0.154
+    },
+    "CE": {
+      "healthy_mean": 47.4842,
+      "critical_acc_only_mean": 46.6799,
+      "diff_in_std": -0.07
+    },
+    "CP": {
+      "healthy_mean": 2.1669,
+      "critical_acc_only_mean": 2.186,
+      "diff_in_std": 0.069
+    },
+    "SE": {
+      "healthy_mean": 59.1811,
+      "critical_acc_only_mean": 58.9553,
+      "diff_in_std": -0.025
+    }
+  },
+  "model_D_check": {
+    "val": {
+      "critical_pred_healthy": [],
+      "healthy_pred_critical": [],
+      "healthy_samples": [
+        {
+          "cycle": 1671,
+          "stable_flag": 1,
+          "pred": "Healthy",
+          "p_healthy": 0.981
+        },
+        {
+          "cycle": 1795,
+          "stable_flag": 0,
+          "pred": "Healthy",
+          "p_healthy": 0.502
+        },
+        {
+          "cycle": 1670,
+          "stable_flag": 1,
+          "pred": "Healthy",
+          "p_healthy": 0.983
+        }
+      ],
+      "critical_acc_only": {
+        "n": 45,
+        "accuracy": 1.0,
+        "pred_as_healthy": 0
+      },
+      "critical_other": {
+        "n": 221,
+        "accuracy": 1.0,
+        "pred_as_healthy": 0
+      }
+    },
+    "test": {
+      "critical_pred_healthy": [
+        0
+      ],
+      "healthy_pred_critical": [],
+      "healthy_samples": [
+        {
+          "cycle": 1668,
+          "stable_flag": 1,
+          "pred": "Healthy",
+          "p_healthy": 0.967
+        },
+        {
+          "cycle": 1788,
+          "stable_flag": 0,
+          "pred": "Healthy",
+          "p_healthy": 0.87
+        },
+        {
+          "cycle": 1756,
+          "stable_flag": 1,
+          "pred": "Healthy",
+          "p_healthy": 0.789
+        },
+        {
+          "cycle": 1790,
+          "stable_flag": 0,
+          "pred": "Healthy",
+          "p_healthy": 0.782
+        }
+      ],
+      "critical_acc_only": {
+        "n": 36,
+        "accuracy": 1.0,
+        "pred_as_healthy": 0
+      },
+      "critical_other": {
+        "n": 230,
+        "accuracy": 0.9957,
+        "pred_as_healthy": 1
+      }
+    },
+    "all_cycles_accuracy_D": 0.9968
+  },
+  "anomalies_critical_vs_healthy": [
+    {
+      "cycle": 0,
+      "label": "Critical",
+      "pred_D": "Healthy",
+      "p_D": [
+        0.986,
+        0.0,
+        0.0,
+        0.014
+      ],
+      "profile": [
+        3,
+        100,
+        0,
+        130,
+        1
+      ],
+      "split": "test",
+      "CE_mean": 39.6,
+      "TS1_mean": 35.62
+    }
+  ],
+  "physical_reference": {
+    "CE_mean_healthy": 47.48,
+    "CE_min_healthy": 47.06,
+    "CE_mean_cooler3_stable": 19.47,
+    "TS1_mean_healthy": 35.94,
+    "TS1_mean_cooler3_stable": 56.19
+  },
+  "test_metrics_D_with_without_anomaly": {
+    "with_anomaly": {
+      "n": 331,
+      "accuracy": 0.994,
+      "f1_macro": 0.9635,
+      "f1_weighted": 0.9941
+    },
+    "without_anomaly": {
+      "n": 330,
+      "accuracy": 0.997,
+      "f1_macro": 0.9917,
+      "f1_weighted": 0.997
+    }
+  },
+  "conclusion": "Tidak ada kesalahan pelabelan terhadap profile.txt. Satu-satunya anomali Critical = Healthy adalah siklus #0 (siklus pertama eksperimen, cooler baru diset 3%, stable flag = 1): label Critical benar menurut profile.txt, tetapi sinyal sensor masih seperti kondisi sehat karena sistem belum mencapai kondisi tunak."
+}
